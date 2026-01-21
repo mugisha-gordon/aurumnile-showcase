@@ -1,10 +1,7 @@
-import { Gem, Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Gem, Mail, MapPin } from 'lucide-react';
 
-interface FooterProps {
-  onNavigate: (section: string) => void;
-}
-
-export const Footer = ({ onNavigate }: FooterProps) => {
+export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -13,10 +10,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <button
-              onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 mb-4"
-            >
+            <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center">
                 <Gem className="w-5 h-5 text-primary-foreground" />
               </div>
@@ -24,7 +18,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
                 <span className="text-gradient-gold">Aurum</span>
                 <span className="text-foreground">Nile</span>
               </span>
-            </button>
+            </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
               East Africa's premier source for ethically-sourced gold and precious stones. Export-ready, conflict-free, and fully compliant.
             </p>
@@ -40,14 +34,21 @@ export const Footer = ({ onNavigate }: FooterProps) => {
           <div>
             <h4 className="font-display text-lg font-semibold mb-4">Quick Links</h4>
             <nav className="space-y-2">
-              {['Home', 'Products', 'Sourcing', 'Compliance', 'About', 'Contact'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => onNavigate(item.toLowerCase())}
+              {[
+                { path: '/', label: 'Home' },
+                { path: '/products', label: 'Products' },
+                { path: '/sourcing', label: 'Sourcing' },
+                { path: '/compliance', label: 'Compliance' },
+                { path: '/about', label: 'About' },
+                { path: '/contact', label: 'Contact' },
+              ].map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
                   className="block text-muted-foreground hover:text-foreground transition-colors text-sm"
                 >
-                  {item}
-                </button>
+                  {item.label}
+                </Link>
               ))}
             </nav>
           </div>

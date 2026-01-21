@@ -1,40 +1,32 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Sun, Moon, Gem } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface HeaderProps {
-  currentSection: string;
-  onNavigate: (section: string) => void;
   isDark: boolean;
   onToggleTheme: () => void;
 }
 
 const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'products', label: 'Products' },
-  { id: 'sourcing', label: 'Sourcing' },
-  { id: 'compliance', label: 'Compliance' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { path: '/', label: 'Home' },
+  { path: '/products', label: 'Products' },
+  { path: '/sourcing', label: 'Sourcing' },
+  { path: '/compliance', label: 'Compliance' },
+  { path: '/about', label: 'About' },
+  { path: '/contact', label: 'Contact' },
 ];
 
-export const Header = ({ currentSection, onNavigate, isDark, onToggleTheme }: HeaderProps) => {
+export const Header = ({ isDark, onToggleTheme }: HeaderProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const handleNavigate = (section: string) => {
-    onNavigate(section);
-    setMobileMenuOpen(false);
-  };
+  const location = useLocation();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
       <div className="container-custom">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <button
-            onClick={() => handleNavigate('home')}
-            className="flex items-center gap-2 group"
-          >
+          <Link to="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 rounded-full bg-gradient-gold flex items-center justify-center">
               <Gem className="w-5 h-5 text-primary-foreground" />
             </div>
@@ -42,22 +34,22 @@ export const Header = ({ currentSection, onNavigate, isDark, onToggleTheme }: He
               <span className="text-gradient-gold">Aurum</span>
               <span className="text-foreground">Nile</span>
             </span>
-          </button>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavigate(item.id)}
+              <Link
+                key={item.path}
+                to={item.path}
                 className={`px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
-                  currentSection === item.id
+                  location.pathname === item.path
                     ? 'text-primary bg-primary/10'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
               >
                 {item.label}
-              </button>
+              </Link>
             ))}
           </nav>
 
@@ -86,17 +78,18 @@ export const Header = ({ currentSection, onNavigate, isDark, onToggleTheme }: He
           <div className="lg:hidden py-4 border-t border-border/50 animate-fade-in">
             <nav className="flex flex-col gap-1">
               {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavigate(item.id)}
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`px-4 py-3 text-left text-sm font-medium transition-colors rounded-lg ${
-                    currentSection === item.id
+                    location.pathname === item.path
                       ? 'text-primary bg-primary/10'
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
                   {item.label}
-                </button>
+                </Link>
               ))}
             </nav>
           </div>
