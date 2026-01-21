@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Gem, Mail, MapPin } from 'lucide-react';
+import { Gem, Mail, MapPin, Phone } from 'lucide-react';
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -20,13 +20,21 @@ export const Footer = () => {
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              East Africa's premier source for ethically-sourced gold and precious stones. Export-ready, conflict-free, and fully compliant.
+              East Africa's premier source for ethically-sourced gold and precious stones. Export-ready, conflict-free, and fully compliant with international standards.
             </p>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Mail className="w-4 h-4" />
-              <a href="mailto:info@aurumnile.com" className="hover:text-primary transition-colors">
-                info@aurumnile.com
-              </a>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Mail className="w-4 h-4" />
+                <a href="mailto:info@aurumnile.com" className="hover:text-primary transition-colors">
+                  info@aurumnile.com
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Phone className="w-4 h-4" />
+                <a href="tel:+256700123456" className="hover:text-primary transition-colors">
+                  +256 700 123 456
+                </a>
+              </div>
             </div>
           </div>
 
@@ -39,7 +47,7 @@ export const Footer = () => {
                 { path: '/products', label: 'Products' },
                 { path: '/sourcing', label: 'Sourcing' },
                 { path: '/compliance', label: 'Compliance' },
-                { path: '/about', label: 'About' },
+                { path: '/about', label: 'About Us' },
                 { path: '/contact', label: 'Contact' },
               ].map((item) => (
                 <Link
@@ -89,14 +97,29 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {currentYear} AurumNile. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 text-sm text-muted-foreground">
+        <div className="mt-12 pt-8 border-t border-border">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-muted-foreground">
+              © {currentYear} AurumNile. All rights reserved.
+            </p>
+            <div className="flex items-center gap-6 text-sm">
+              <Link to="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
+                Terms of Service
+              </Link>
+              <Link to="/cookies" className="text-muted-foreground hover:text-foreground transition-colors">
+                Cookies
+              </Link>
+            </div>
+          </div>
+          <div className="flex flex-wrap justify-center gap-4 mt-4 text-xs text-muted-foreground">
             <span>OECD Compliant</span>
             <span>•</span>
             <span>Conflict-Free Certified</span>
+            <span>•</span>
+            <span>LBMA Standards</span>
           </div>
         </div>
       </div>
