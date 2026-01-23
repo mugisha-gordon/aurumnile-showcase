@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Sparkles, Shield, Award, Truck, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ImageLightbox, { ClickableImage } from '@/components/ImageLightbox';
 import goldBarsImg from '@/assets/gold-bars.jpg';
 import goldNuggetsImg from '@/assets/gold-nuggets.jpg';
 import goldDustImg from '@/assets/gold-dust.jpg';
@@ -90,6 +92,14 @@ const benefits = [
 ];
 
 const ProductsPage = () => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState({ src: '', alt: '' });
+
+  const openLightbox = (src: string, alt: string) => {
+    setLightboxImage({ src, alt });
+    setLightboxOpen(true);
+  };
+
   return (
     <div className="pt-20">
       {/* Hero Section with Image */}
@@ -103,6 +113,11 @@ const ProductsPage = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </div>
+
+        {/* Floating decorative elements */}
+        <div className="absolute top-1/4 right-1/4 w-4 h-4 rounded-full bg-primary/60 animate-float" />
+        <div className="absolute top-1/3 right-1/3 w-2 h-2 rounded-full bg-primary/40 animate-float animation-delay-200" />
+
         <div className="container-custom relative z-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6 backdrop-blur-sm">
@@ -119,7 +134,7 @@ const ProductsPage = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               {benefits.map((benefit) => (
-                <div key={benefit.title} className="flex items-center gap-2 px-4 py-2 bg-card/80 backdrop-blur-sm rounded-lg border border-border/50">
+                <div key={benefit.title} className="flex items-center gap-2 px-4 py-2 bg-card/80 backdrop-blur-sm rounded-lg border border-border/50 hover:border-primary/50 transition-colors">
                   <benefit.icon className="w-4 h-4 text-primary" />
                   <span className="text-sm font-medium">{benefit.title}</span>
                 </div>
@@ -153,12 +168,13 @@ const ProductsPage = () => {
                     >
                       {/* Product Image */}
                       <div className="aspect-square overflow-hidden relative">
-                        <img
+                        <ClickableImage
                           src={product.image}
                           alt={product.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onClick={() => openLightbox(product.image, product.name)}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent pointer-events-none" />
                         <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                           <span className="px-3 py-1.5 text-xs font-medium bg-primary/90 text-primary-foreground rounded-full">
                             {product.origin}
@@ -177,7 +193,7 @@ const ProductsPage = () => {
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {product.features.map((feature) => (
-                            <span key={feature} className="px-2 py-1 text-xs bg-muted text-muted-foreground rounded">
+                            <span key={feature} className="px-2 py-1 text-xs bg-muted text-muted-foreground rounded hover:bg-primary/10 hover:text-primary transition-colors">
                               {feature}
                             </span>
                           ))}
@@ -206,8 +222,8 @@ const ProductsPage = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {benefits.map((benefit) => (
-              <div key={benefit.title} className="text-center p-8 rounded-xl bg-card border border-border/50 hover-lift">
-                <div className="w-16 h-16 rounded-full bg-gradient-gold flex items-center justify-center mx-auto mb-6">
+              <div key={benefit.title} className="text-center p-8 rounded-xl bg-card border border-border/50 hover-lift group">
+                <div className="w-16 h-16 rounded-full bg-gradient-gold flex items-center justify-center mx-auto mb-6 group-hover:animate-pulse-gold">
                   <benefit.icon className="w-8 h-8 text-primary-foreground" />
                 </div>
                 <h3 className="font-display text-xl font-semibold mb-3">{benefit.title}</h3>
@@ -221,24 +237,37 @@ const ProductsPage = () => {
       {/* CTA Section */}
       <section className="py-20">
         <div className="container-custom">
-          <div className="p-8 md:p-12 rounded-2xl bg-gradient-to-r from-card via-card to-card border border-primary/20 gold-glow text-center">
-            <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">
-              Ready to Source Premium Minerals?
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              Contact our team for detailed product specifications, current pricing, and availability. 
-              We offer competitive terms for bulk orders and long-term partnerships.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-gold text-primary-foreground rounded-xl font-medium hover:opacity-90 transition-opacity"
-            >
-              Request a Quote
-              <ChevronRight className="w-5 h-5" />
-            </Link>
+          <div className="relative p-8 md:p-12 rounded-2xl bg-gradient-to-r from-card via-card to-card border border-primary/20 gold-glow text-center overflow-hidden">
+            <div className="absolute inset-0 opacity-5">
+              <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-primary blur-3xl" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-primary blur-3xl" />
+            </div>
+            <div className="relative">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">
+                Ready to Source Premium Minerals?
+              </h2>
+              <p className="text-muted-foreground max-w-xl mx-auto mb-8">
+                Contact our team for detailed product specifications, current pricing, and availability. 
+                We offer competitive terms for bulk orders and long-term partnerships.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-gold text-primary-foreground rounded-xl font-medium hover:opacity-90 transition-opacity"
+              >
+                Request a Quote
+                <ChevronRight className="w-5 h-5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
+      <ImageLightbox
+        src={lightboxImage.src}
+        alt={lightboxImage.alt}
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+      />
     </div>
   );
 };

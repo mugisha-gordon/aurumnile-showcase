@@ -114,7 +114,11 @@
   }
 
   .card-luxury {
-    @apply bg-card border border-border/50 rounded-xl shadow-lg shadow-black/5 dark:shadow-black/20;
+    @apply bg-card border border-border/50 rounded-xl shadow-lg shadow-black/5 dark:shadow-black/20 transition-all duration-300;
+  }
+
+  .card-luxury:hover {
+    @apply border-primary/30;
   }
 
   .section-padding {
@@ -126,15 +130,42 @@
   }
 
   .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10;
   }
 
   .gold-border {
-    @apply border border-[hsl(var(--gold)/0.3)];
+    @apply border border-[hsl(var(--gold)/0.3)] hover:border-[hsl(var(--gold)/0.6)] transition-colors;
   }
 
   .gold-glow {
     box-shadow: 0 0 40px hsl(var(--gold) / 0.15);
+  }
+
+  .gold-glow:hover {
+    box-shadow: 0 0 60px hsl(var(--gold) / 0.25);
+  }
+
+  .playful-shadow {
+    box-shadow: 
+      0 4px 6px -1px hsl(var(--primary) / 0.1),
+      0 2px 4px -2px hsl(var(--primary) / 0.1),
+      0 0 0 3px hsl(var(--primary) / 0.05);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--gold-dark)) 0%,
+      hsl(var(--gold)) 25%,
+      hsl(var(--gold-light)) 50%,
+      hsl(var(--gold)) 75%,
+      hsl(var(--gold-dark)) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
   }
 }
 
