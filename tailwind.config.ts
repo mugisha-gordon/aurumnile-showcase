@@ -112,6 +112,18 @@ export default {
           from: { opacity: "0", transform: "translateY(30px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "glow-pulse": {
+          "0%, 100%": { opacity: "0.5", transform: "scale(1)" },
+          "50%": { opacity: "0.8", transform: "scale(1.1)" },
+        },
+        "text-shine": {
+          "0%": { backgroundPosition: "0% 50%" },
+          "100%": { backgroundPosition: "200% 50%" },
+        },
+        "morph": {
+          "0%, 100%": { borderRadius: "60% 40% 30% 70% / 60% 30% 70% 40%" },
+          "50%": { borderRadius: "30% 60% 70% 40% / 50% 60% 30% 60%" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -125,6 +137,10 @@ export default {
         "wiggle": "wiggle 0.5s ease-in-out infinite",
         "pulse-gold": "pulse-gold 2s ease-in-out infinite",
         "slide-up": "slide-up 0.5s ease-out forwards",
+        "glow-pulse": "glow-pulse 4s ease-in-out infinite",
+        "text-shine": "text-shine 3s linear infinite",
+        "morph": "morph 8s ease-in-out infinite",
+        "orbFloat": "orbFloat 15s ease-in-out infinite",
       },
     },
   },
